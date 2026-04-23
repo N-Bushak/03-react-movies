@@ -1,4 +1,4 @@
-import type { Movie } from '../../types/moviesTypes';
+import type { Movie } from '../../types/movie';
 import css from './MovieGrid.module.css';
 
 interface MovieGridProps {

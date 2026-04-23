@@ -1,5 +1,5 @@
 import toast from 'react-hot-toast';
-import { FormEvent } from 'react';
+import type { FormEvent } from 'react';
 import styles from './SearchBar.module.css';
 
 interface SearchBarProps {
