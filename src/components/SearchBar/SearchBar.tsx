@@ -1,5 +1,4 @@
 import toast from 'react-hot-toast';
-import type { FormEvent } from 'react';
 import styles from './SearchBar.module.css';
 
 interface SearchBarProps {
@@ -7,19 +6,15 @@ interface SearchBarProps {
 }
 
 const SearchBar = ({ onSubmit }: SearchBarProps) => {
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    
-    const form = event.currentTarget;
-    const query = (form.elements.namedItem('query') as HTMLInputElement).value.trim();
+  const handleAction = (formData: FormData) => {
+    const query = formData.get('query') as string;
 
-    if (!query) {
+    if (!query || query.trim() === '') {
       toast.error('Please enter your search query.');
       return;
     }
 
-    onSubmit(query);
-    form.reset();
+    onSubmit(query.trim());
   };
 
   return (
@@ -33,7 +28,7 @@ const SearchBar = ({ onSubmit }: SearchBarProps) => {
         >
           Powered by TMDB
         </a>
-        <form className={styles.form} onSubmit={handleSubmit}>
+        <form className={styles.form} action={handleAction}>
           <input
             className={styles.input}
             type="text"
